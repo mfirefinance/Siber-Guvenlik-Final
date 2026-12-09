@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Güvenlik Yüksek Lisans – Final Hazırlık</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; }
+    .brand span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-danger:hover { opacity: 0.9; color: #fff; }
+    .btn-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Start Screen */
+    .start-screen {
+      max-width: 680px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    .start-screen h2 { font-size: 1.6rem; margin-bottom: 12px; }
+    .notice-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      text-align: left;
+      margin: 20px 0;
+      font-size: 0.92rem;
+    }
+
+    /* Exam Layout */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .exam-grid { grid-template-columns: 1fr; }
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .q-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+    .option-key {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .option-btn.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Navigator */
+    .nav-panel h3 { font-size: 0.95rem; margin-bottom: 12px; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .nav-item {
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item.answered {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-item.current {
+      outline: 2px solid var(--text);
+      outline-offset: 1px;
+    }
+    .nav-item.flagged::after {
+      content: "⚑";
+      position: absolute;
+      top: -4px;
+      right: 2px;
+      font-size: 0.7rem;
+      color: var(--warning);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3 { margin-bottom: 10px; }
+    .modal p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 20px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* Results Screen */
+    .results-section { display: flex; flex-direction: column; gap: 24px; }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .val { font-size: 1.5rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--text-muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--text-muted); font-weight: 600; }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      font-size: 0.88rem;
+    }
+    .bar-label { width: 70px; font-weight: 600; text-transform: capitalize; }
+    .bar-track {
+      flex: 1;
+      height: 14px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-val {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+      background: var(--surface-2);
+    }
+    .ans-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; font-size: 0.9rem; }
+    .ans-wrong { color: var(--danger); font-weight: 700; }
+    .ans-correct { color: var(--success); font-weight: 700; }
+    .correct-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip-ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1 id="headerTitle">Siber Güvenlik Yüksek Lisans – Final Hazırlık</h1>
+    <span id="headerSub">Çevrimdışı İnteraktif Sınav Platformu</span>
+  </div>
+  <div class="header-actions">
+    <span id="answeredCounter" class="counter-badge hidden">0 / 0 cevaplandı</span>
+    <button id="themeToggle" class="btn" type="button" aria-label="Tema Değiştir">🌙 Koyu Tema</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. AÇILIŞ EKRANI -->
+  <section id="startScreen" class="card start-screen">
+    <h2 id="startTitle">Siber Güvenlik Yüksek Lisans – Final Hazırlık</h2>
+    <p style="color: var(--text-muted); margin-bottom: 12px;">
+      Ders notlarına dayalı çoktan seçmeli hazırlık sınavı.
+    </p>
+    <div class="notice-box">
+      <strong>Sınav Kuralları:</strong>
+      <ul style="margin-left: 18px; margin-top: 6px;">
+        <li>Süre kısıtı <strong>YOKTUR</strong>; kendi hızınızda ilerleyebilirsiniz.</li>
+        <li>Cevap seçildiğinde anlık doğru/yanlış gösterilmez; tüm analiz sınav sonunda sunulur.</li>
+        <li>Klavye kısayolları: <strong>A–D</strong> ile şık seçimi, <strong>Sol/Sağ Ok</strong> tuşları ile gezinme.</li>
+        <li>İlerlemeniz tarayıcıda (<code>localStorage</code>) otomatik saklanır.</li>
+      </ul>
+    </div>
+    <div class="progress-wrap"><div id="startProgress" class="progress-fill"></div></div>
+    <button id="startBtn" class="btn btn-primary" type="button">Başla</button>
+  </section>
+
+  <!-- 2. SINAV EKRANI -->
+  <section id="examScreen" class="hidden">
+    <div class="progress-wrap"><div id="examProgress" class="progress-fill"></div></div>
+    <div class="exam-grid">
+      <div class="card">
+        <div class="q-meta">
+          <span id="qNumberTag" class="tag">Soru 1</span>
+          <span id="qTopicTag" class="tag">Konu</span>
+          <span id="qDiffTag" class="tag">Zorluk</span>
+          <span id="qBloomTag" class="tag">Bloom</span>
+        </div>
+        <div id="qText" class="q-title">Soru metni...</div>
+        <div id="optionsList" class="options-list"></div>
+        <div class="q-footer">
+          <div style="display:flex; gap:8px;">
+            <button id="prevBtn" class="btn" type="button">← Önceki</button>
+            <button id="nextBtn" class="btn" type="button">Sonraki →</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button id="flagBtn" class="btn" type="button">⚑ İşaretle (Flag)</button>
+            <button id="finishBtn" class="btn btn-danger" type="button">Sınavı Bitir</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card nav-panel">
+        <h3>Soru Navigasyonu</h3>
+        <div class="legend">
+          <span>🟥 Cevapsız</span>
+          <span>🟦 Cevaplı</span>
+          <span>⚑ İşaretli</span>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. SONUÇ EKRANI -->
+  <section id="resultScreen" class="results-section hidden">
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <h2>A) Özet Panel</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="downloadJsonBtn" class="btn" type="button">⬇ Sonuçları JSON İndir</button>
+          <button id="copyResultBtn" class="btn" type="button">📋 Sonuçları Kopyala</button>
+        </div>
+      </div>
+      <div id="summaryStats" class="summary-stats"></div>
+      <h3 style="margin-top:16px;">Konu Bazlı Başarı</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Konu</th><th>Doğru / Toplam</th><th>Başarı (%)</th></tr>
+          </thead>
+          <tbody id="topicTableBody"></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:20px;">Zorluk Seviyesine Göre Başarı</h3>
+      <div id="diffChart"></div>
+    </div>
+
+    <div class="card">
+      <h2>B) Hata Analizi ve Öneriler</h2>
+      <div id="errorAnalysisBox" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>C) Soru Soru Hata Açıklaması</h2>
+      <div id="wrongReviewList"></div>
+      <h3 style="margin-top:20px;">Doğru Cevaplanan Sorular</h3>
+      <div id="correctList" class="correct-chips"></div>
+    </div>
+
+    <div class="card" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+      <button id="retryWrongBtn" class="btn btn-warning" type="button">🔁 Sadece Yanlışlarımı Tekrar Sor</button>
+      <button id="restartBtn" class="btn btn-primary" type="button">🔄 Sıfırdan Başla</button>
+    </div>
+  </section>
+</main>
+
+<!-- Onay Modalı -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>Sınavı Bitirmek İstiyor musunuz?</h3>
+    <p id="modalMsg">Cevaplarınız değerlendirilecektir.</p>
+    <div class="modal-actions">
+      <button id="cancelFinishBtn" class="btn" type="button">Vazgeç</button>
+      <button id="confirmFinishBtn" class="btn btn-danger" type="button">Evet, Bitir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // 1) YAPILANDIRMA (CONFIG)
+  // =========================================================================
+  const CONFIG = {
+    dersAdi: "Siber Güvenlik Yüksek Lisans – Final Hazırlık",
+    ogrenciAdi: "Öğrenci",
+    toplamPuan: 100,
+    storageKey: "sg_yl_final_exam_v1"
+  };
+
+  // =========================================================================
+  // 2) SORU BANKASI (Yeni soru eklemek için diziye nesne eklemeniz yeterlidir)
+  // =========================================================================
+  const questions = [
+    {
+      id: 1,
+      topic: "Casus Yazılımlar",
+      difficulty: "kolay",
+      bloom: "Hatırlama",
+      question: "Kullanıcının izni olmadan sisteme gizlice yüklenerek faaliyetleri izleyen ve verileri üçüncü taraflara ileten yazılımlara ne ad verilir?",
+      options: [
+        "Casus Yazılım (Spyware)",
+        "Güvenlik Duvarı (Firewall)",
+        "Yama Yönetimi (Patch Management)",
+        "Ağ Anahtarı (Switch)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Casus yazılımlar (Spyware), gizlice sisteme sızarak kullanıcı verilerini toplayıp dışarı aktarır.",
+      wrongWhy: "Güvenlik duvarı ve yama yönetimi koruyucu bileşenlerdir; izleme işlevi casus yazılımlara özgüdür.",
+      sourceRef: "Bölüm 1 & 4: Bilgi Güvenliği ve Casus Yazılımlar"
+    },
+    {
+      id: 2,
+      topic: "Casus Yazılımlar",
+      difficulty: "orta",
+      bloom: "Anlama",
+      question: "İşletim sisteminin derin katmanlarına (çekirdek/kernel) yerleşerek hem kendisini hem de kullandığı araç ve portları gizleyen kötücül yazılım türü hangisidir?",
+      options: [
+        "Reklam Yazılımı (Adware)",
+        "Kök Kullanıcı Takımı (Rootkit)",
+        "İz Sürme Çerezi (Tracking Cookie)",
+        "Mesaj Sağanağı (Spam)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Rootkit yazılımları sistem dosyalarını değiştirerek veya çekirdek katmanına yerleşerek varlığını gizler.",
+      wrongWhy: "Adware reklam gösterir, çerezler tarayıcı oturumunu izler; çekirdek düzeyinde gizlenme Rootkit'e özgüdür.",
+      sourceRef: "Bölüm 4: Casus Yazılımlar - Rootkit"
+    },
+    {
+      id: 3,
+      topic: "Klavye Dinleme ve Önleme",
+      difficulty: "zor",
+      bloom: "Uygulama-Analiz",
+      question: "Donanım tabanlı bir Klavye Dinleme Sistemi (Hardware Keylogger) tehdidine karşı en etkili fiziksel ve yazılımsal önlem kombinasyonu aşağıdakilerden hangisidir?",
+      options: [
+        "Yalnızca tarayıcı önbelleğini temizlemek",
+        "Kasa/klavye bağlantılarını düzenli kontrol etmek ve kritik girişlerde sanal klavye kullanmak",
+        "Sadece dosya uzantılarını gizlemek",
+        "Modem MAC filtrelemesini kapatmak"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Donanım keylogger'lar işletim sisteminden bağımsız çalıştığı için fiziksel port kontrolü ve sanal klavye savunma sağlar.",
+      wrongWhy: "Yazılımsal tarayıcı temizliği donanım düzeyindeki tuş yakalamayı durduramaz.",
+      sourceRef: "Bölüm 5 & 8: Klavye Dinleme ve Önleme Sistemleri"
+    },
+    {
+      id: 4,
+      topic: "Kötücül & Fidye Yazılımları",
+      difficulty: "orta",
+      bloom: "Anlama",
+      question: "Kurbanın dosyalarını şifreleyerek erişimi engelleyen ve şifre çözme anahtarı karşılığında ödeme talep eden zararlı yazılım hangisidir?",
+      options: [
+        "Fidye Yazılımı (Ransomware)",
+        "Solucan (Worm)",
+        "Tarayıcı Yönlendirici (Browser Hijacker)",
+        "Korku Yazılımı (Scareware)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Ransomware (kriptovirüs/kriptotrojan), sistemdeki verileri şifreleyerek rehin alır ve fidye talep eder.",
+      wrongWhy: "Solucanlar ağda yayılır, scareware sahte uyarılarla korkutur; veri şifreleme ransomware tanımıdır.",
+      sourceRef: "Bölüm 3: Kötücül Yazılımlar - Fidye Yazılımı"
+    },
+    {
+      id: 5,
+      topic: "Ağ Saldırıları",
+      difficulty: "orta",
+      bloom: "Uygulama-Analiz",
+      question: "Yerel ağda IP adreslerini MAC adreslerine çözümleyen ARP (Address Resolution Protocol) mekanizmasını sahte mesajlarla manipüle ederek trafiği üzerine çeken saldırı türü hangisidir?",
+      options: [
+        "ARP Zehirlenmesi (ARP Spoofing)",
+        "SQL Enjeksiyonu (SQL Injection)",
+        "Tampon Bellek Taşması (Buffer Overflow)",
+        "Sıfırıncı Gün (Zero-Day)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "ARP Spoofing saldırısında saldırgan sahte ARP mesajları göndererek ARP önbelleğini zehirler.",
+      wrongWhy: "SQLi ve Buffer Overflow uygulama/yazılım katmanı zafiyetleridir; ARP yerel ağda çalışır.",
+      sourceRef: "Bölüm 11: Sistemlere Yapılan Ağ Saldırıları"
+    },
+    {
+      id: 6,
+      topic: "Kritik Altyapılar",
+      difficulty: "kolay",
+      bloom: "Hatırlama",
+      question: "Büyük ölçekli endüstriyel sistemlerin kontrolünü ve veri toplamasını sağlayan sistemlere ne ad verilir?",
+      options: [
+        "SCADA (Supervisory Control and Data Acquisition)",
+        "BHO (Browser Helper Object)",
+        "NAT (Network Address Translation)",
+        "LSP (Layered Service Provider)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "SCADA sistemleri denetim merkezi, veri iletişim ağı ve saha ekipmanlarından oluşan endüstriyel kontrol yapısıdır.",
+      wrongWhy: "Diğer kısaltmalar tarayıcı eklentisi, ağ adres çevirisi veya soket katmanı bileşenleridir.",
+      sourceRef: "Bölüm 2: Kritik Altyapılarda Ağ ve Siber Güvenlik"
+    },
+    {
+      id: 7,
+      topic: "Yazılım Güvenliği",
+      difficulty: "zor",
+      bloom: "Değerlendirme",
+      question: "Tersine mühendislik analizinde derlenmiş bir programın çalışma anında assembly kodlarına dönüştürülerek izlenmesini sağlayan araç hangisidir?",
+      options: [
+        "Debugger",
+        "Packet Sniffer",
+        "Spam Filter",
+        "Load Balancer"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Debugger, programın çalışma anındaki (runtime) davranışını ve assembly akışını incelemeye yarayan araçtır.",
+      wrongWhy: "Sniffer veya yük dengeleyici ağ trafiğiyle ilgilidir; çalışma anı kod analizi yapmaz.",
+      sourceRef: "Bölüm 13: Yazılım Güvenliği"
+    },
+    {
+      id: 8,
+      topic: "Bilişim Suçları ve Hukuk",
+      difficulty: "orta",
+      bloom: "Değerlendirme",
+      question: "5237 sayılı Türk Ceza Kanunu'nda bir bilişim sisteminin bütününe veya bir kısmına hukuka aykırı olarak girme ve orada kalmaya devam etme suçu hangi maddede düzenlenmiştir?",
+      options: [
+        "TCK Madde 243",
+        "5651 Sayılı Kanun",
+        "6698 Sayılı KVKK",
+        "TCK Madde 245"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "TCK Madde 243 bilişim sistemine hukuka aykırı girme ve kalma suçunu düzenler.",
+      wrongWhy: "5651 internet yayınlarını, KVKK kişisel verileri, TCK 245 ise banka/kredi kartlarını düzenler.",
+      sourceRef: "Bölüm 12: Bilişim Suçları ve Casus Yazılımlar"
+    },
+    {
+      id: 9,
+      topic: "Bilgi Güvenliği",
+      difficulty: "orta",
+      bloom: "Hatırlama",
+      question: "İşletmelerin bulut tabanlı uygulama ve hizmetlere daha güvenli ve hızlı erişmesini sağlayan ağ mimarisi hangisidir?",
+      options: [
+        "SASE (Secure Access Service Edge)",
+        "BHO (Browser Helper Object)",
+        "LSP (Layered Service Provider)",
+        "SMTP (Simple Mail Transfer Protocol)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "SASE, bulut tabanlı servislere güvenli ve hızlı erişim sunmak üzere tasarlanmış bir ağ mimarisidir.",
+      wrongWhy: "Diğer seçenekler tarayıcı eklentisi, soket katmanı veya e-posta protokolüdür.",
+      sourceRef: "Bölüm 1: Bilgi Güvenliği ve Casus Yazılımlar"
+    },
+    {
+      id: 10,
+      topic: "Kritik Altyapılar",
+      difficulty: "orta",
+      bloom: "Anlama",
+      question: "Ağ sistemlerindeki kritik altyapılarda yalnızca güvenlik ilkesine uyumlu aygıtların ağ varlıklarına erişmesine izin veren kontrol mekanizması hangisidir?",
+      options: [
+        "NAC (Network Erişim Kontrolü)",
+        "NAT (Ağ Adres Çevirisi)",
+        "Adware (Reklam Yazılımı)",
+        "Debugger (Hata Ayıklayıcı)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "NAC ürünleri erişim doğrulama ve yetkilendirme yaparak yalnızca uyumlu cihazların ağa girmesini sağlar.",
+      wrongWhy: "NAT adres çevirisi yapar; diğerleri koruyucu ağ erişim kontrolü sağlamaz.",
+      sourceRef: "Bölüm 2: Kritik Altyapılarda Ağ ve Siber Güvenlik"
+    },
+    {
+      id: 11,
+      topic: "Kötücül & Fidye Yazılımları",
+      difficulty: "kolay",
+      bloom: "Anlama",
+      question: "Çalışmak için kullanıcı etkileşimine gereksinim duymadan ağ paylaşımları ve güvenlik açıklıkları üzerinden yayılan kötücül yazılım türü hangisidir?",
+      options: [
+        "Solucan (Worm)",
+        "Truva Atı (Trojan)",
+        "Reklam Yazılımı (Adware)",
+        "Sürpriz Yumurta (Easter Egg)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Solucanlar kendi kendine ağ üzerinden yayılır ve çalışmak için kullanıcı müdahalesine ihtiyaç duymaz.",
+      wrongWhy: "Truva atları kendi başlarına işlevsizdir ve kullanıcının çalıştırmasını bekler.",
+      sourceRef: "Bölüm 3: Kötücül Yazılımlar (Malware)"
+    },
+    {
+      id: 12,
+      topic: "Casus Yazılımlar",
+      difficulty: "orta",
+      bloom: "Anlama",
+      question: "İstemci/sunucu yapısında çalışarak saldırılan bilgisayarda belirli bir TCP veya UDP portundan gelecek komutları dinleyen yöntem hangisidir?",
+      options: [
+        "Arka Kapı (Backdoor)",
+        "İz Sürme Çerezi (Tracking Cookie)",
+        "Oltalama (Phishing)",
+        "Trafik Analizi"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Arka kapılar sunucu bileşeni üzerinden belirli portları dinleyerek uzaktan kontrol sağlar.",
+      wrongWhy: "Diğer seçenekler port dinleyen istemci/sunucu kontrol mekanizması değildir.",
+      sourceRef: "Bölüm 4: Casus Yazılımlar"
+    },
+    {
+      id: 13,
+      topic: "Klavye Dinleme ve Önleme",
+      difficulty: "zor",
+      bloom: "Uygulama-Analiz",
+      question: "Açılışta çalışan programlardan çengel (hook) kullananları tespit edip engelleyerek klavye dinleme girişimlerine karşı koruma sağlayan sistem hangisidir?",
+      options: [
+        "Anti-Keylogger",
+        "Packet Sniffer",
+        "Disassembler",
+        "Browser Hijacker"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Anti-Keylogger yazılımları sistem açılışında çengel mekanizması kullanan izleme araçlarını engeller.",
+      wrongWhy: "Sniffer ağ paketlerini, disassembler ise ikili kodu analiz eder; çengel engelleme yapmaz.",
+      sourceRef: "Bölüm 5: Klavye Dinleme ve Önleme Sistemleri"
+    },
+    {
+      id: 14,
+      topic: "Casus Yazılımlara Karşı Önlemler",
+      difficulty: "orta",
+      bloom: "Uygulama-Analiz",
+      question: "Windows ortamında ağ taraması yaparak makinelerin servis paket durumunu, yamanmamış açıklarını ve açık portlarını raporlayan araç hangisidir?",
+      options: [
+        "GFI LANguard",
+        "Tcpdump",
+        "Keygen",
+        "Rootkit"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "GFI LANguard güvenlik hasar risk analizini otomatik yaparak açıkları ve portları raporlar.",
+      wrongWhy: "Tcpdump metin tabanlı bir ağ paketi yakalayıcısıdır (sniffer); yama ve servis paketi raporu üretmez.",
+      sourceRef: "Bölüm 8: Casus Yazılımlara Karşı Önlemler"
+    },
+    {
+      id: 15,
+      topic: "Adli Bilişim ve Tehlikeler",
+      difficulty: "orta",
+      bloom: "Uygulama-Analiz",
+      question: "Bir olay müdahalesinde elektrik kesildiğinde içeriği sıfırlanan ve kurtarılması mümkün olmayan bellek ve çalışan süreç verileri ne olarak adlandırılır?",
+      options: [
+        "Uçucu Delil (Volatile Evidence)",
+        "Statik İmza",
+        "Kalıcı Rootkit",
+        "Tuzlanmış Özet (Salted Hash)"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Bellek içeriği, CPU kaydedicileri ve çalışan süreçler güç kesildiğinde kaybolan uçucu delillerdir.",
+      wrongWhy: "Kalıcı depolama dışındaki bu veriler geçici (uçucu) niteliktedir.",
+      sourceRef: "Bölüm 10: Bilişim Sistemlerindeki Tehlikeler"
+    },
+    {
+      id: 16,
+      topic: "Ağ Saldırıları ve Kriptografi",
+      difficulty: "zor",
+      bloom: "Anlama",
+      question: "İki anahtarlı asimetrik şifreleme yapısına kıyasla simetrik şifreleme algoritmalarının temel zayıf yönü aşağıdakilerden hangisidir?",
+      options: [
+        "Güvenli anahtar dağıtımının zor olması",
+        "Algoritmaların çok yavaş çalışması",
+        "Donanım ile birlikte kullanılamaması",
+        "Asal sayı üretimine bağımlı olması"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "Simetrik algoritmalar hızlıdır ancak aynı gizli anahtarın güvenli dağıtımı zordur.",
+      wrongWhy: "Yavaşlık ve büyük asal sayı kullanımı simetrik değil asimetrik şifrelemenin özellikleridir.",
+      sourceRef: "Bölüm 11: Sistemlere Yapılan Ağ Saldırıları"
+    },
+    {
+      id: 17,
+      topic: "Bilişim Suçları ve Hukuk",
+      difficulty: "orta",
+      bloom: "Değerlendirme",
+      question: "TCK Madde 244 kapsamında bir bilişim sistemindeki verileri bozma veya sistemin işleyişini engelleme fiili bir banka ya da kamu kurumuna karşı işlenirse ceza nasıl etkilenir?",
+      options: [
+        "Verilecek ceza yarı oranında artırılır",
+        "Yalnızca adli para cezasına çevrilir",
+        "Tüzel kişi sorumluluğu tamamen kalkar",
+        "Ceza üçte bir oranında indirilir"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "TCK 244/3 gereğince fiilin banka, kredi kurumu veya kamu kurumuna karşı işlenmesi halinde ceza yarı oranında artırılır.",
+      wrongWhy: "Kanun bu kurumlara yönelik saldırılarda indirim değil nitelikli artırım öngörür.",
+      sourceRef: "Bölüm 12: Bilişim Suçları ve Casus Yazılımlar"
+    },
+    {
+      id: 18,
+      topic: "Yazılım Güvenliği",
+      difficulty: "zor",
+      bloom: "Sentez",
+      question: "Tehdit modelleme sürecinde bir zafiyetin etkisini, tekrarlanabilirliğini, istismar kolaylığını, etkilenen kullanıcıları ve keşfedilebilirliğini puanlayan model hangisidir?",
+      options: [
+        "DREAD Modeli",
+        "CIA Üçlüsü",
+        "SASE Mimarisi",
+        "OSI Modeli"
+      ],
+      answer: "<conceptual_placeholder>",
+      explanation: "DREAD (Damage, Reproducibility, Exploitability, Affected Users, Discoverability) tehditleri derecelendirme modelidir.",
+      wrongWhy: "CIA bilgi güvenliği ilkelerini, OSI ağ katmanlarını, SASE ise bulut erişim mimarisini tanımlar.",
+      sourceRef: "Bölüm 13: Yazılım Güvenliği"
+    }
+  ];
+
+  // =========================================================================
+  // 3) DURUM YÖNETİMİ (STATE)
+  // =========================================================================
+  let state = {
+    started: false,
+    finished: false,
+    currentIndex: 0,
+    activeIds: questions.map(q => q.id),
+    answers: {},
+    flags: {},
+    theme: "light"
+  };
+
+  function saveState() {
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed };
+      }
+    } catch (e) {}
+  }
+
+  function getActiveQuestions() {
+    return state.activeIds.map(id => questions.find(q => q.id === id)).filter(Boolean);
+  }
+
+  // =========================================================================
+  // 4) DOM ELEMANLARI & TEMA
+  // =========================================================================
+  const el = id => document.getElementById(id);
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    el("themeToggle").textContent = theme === "dark" ? "☀️ Açık Tema" : "🌙 Koyu Tema";
+  }
+
+  el("themeToggle").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme(state.theme);
+    saveState();
+  });
+
+  // =========================================================================
+  // 5) EKRAN YÖNETİMİ VE RENDER
+  // =========================================================================
+  function render() {
+    el("headerTitle").textContent = CONFIG.dersAdi;
+    el("startTitle").textContent = CONFIG.dersAdi;
+    applyTheme(state.theme);
+
+    el("startScreen").classList.toggle("hidden", state.started || state.finished);
+    el("examScreen").classList.toggle("hidden", !state.started || state.finished);
+    el("resultScreen").classList.toggle("hidden", !state.finished);
+    el("answeredCounter").classList.toggle("hidden", !state.started || state.finished);
+
+    if (state.finished) {
+      renderResults();
+    } else if (state.started) {
+      renderQuestion();
+      renderNavigator();
+    }
+  }
+
+  function renderQuestion() {
+    const list = getActiveQuestions();
+    if (!list.length) return;
+    if (state.currentIndex >= list.length) state.currentIndex = 0;
+
+    const q = list[state.currentIndex];
+    const total = list.length;
+    const answeredCount = list.filter(item => state.answers[item.id]).length;
+
+    el("answeredCounter").textContent = `${answeredCount} / ${total} cevaplandı`;
+    el("examProgress").style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+    el("qNumberTag").textContent = `Soru ${state.currentIndex + 1} / ${total}`;
+    el("qTopicTag").textContent = q.topic;
+    el("qDiffTag").textContent = `Zorluk: ${q.difficulty}`;
+    el("qBloomTag").textContent = `Bloom: ${q.bloom}`;
+    el("qText").textContent = q.question;
+
+    const letters = ["A", "B", "C", "D"];
+    const optsContainer = el("optionsList");
+    optsContainer.innerHTML = "";
+
+    q.options.forEach((optText, idx) => {
+      const letter = letters[idx];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn" + (state.answers[q.id] === letter ? " selected" : "");
+      btn.innerHTML = `<span class="option-key">${letter}</span><span>${optText}</span>`;
+      btn.addEventListener("click", () => selectOption(q.id, letter));
+      optsContainer.appendChild(btn);
+    });
+
+    el("prevBtn").disabled = state.currentIndex === 0;
+    el("nextBtn").disabled = state.currentIndex === total - 1;
+    el("flagBtn").classList.toggle("btn-warning", !!state.flags[q.id]);
+    el("flagBtn").textContent = state.flags[q.id] ? "⚑ İşaretli" : "⚑ İşaretle (Flag)";
+  }
+
+  function renderNavigator() {
+    const list = getActiveQuestions();
+    const grid = el("navGrid");
+    grid.innerHTML = "";
+    list.forEach((q, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "nav-item";
+      if (state.answers[q.id]) btn.classList.add("answered");
+      if (state.flags[q.id]) btn.classList.add("flagged");
+      if (idx === state.currentIndex) btn.classList.add("current");
+      btn.textContent = idx + 1;
+      btn.addEventListener("click", () => {
+        state.currentIndex = idx;
+        saveState();
+        renderQuestion();
+        renderNavigator();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function selectOption(qId, letter) {
+    state.answers[qId] = letter;
+    saveState();
+    renderQuestion();
+    renderNavigator();
+  }
+
+  // =========================================================================
+  // 6) ETKİLEŞİMLER VE KLAVYE ERİŞİLEBİLİRLİĞİ
+  // =========================================================================
+  el("startBtn").addEventListener("click", () => {
+    state.started = true;
+    state.finished = false;
+    saveState();
+    render();
+  });
+
+  el("prevBtn").addEventListener("click", () => {
+    if (state.currentIndex > 0) {
+      state.currentIndex--;
+      saveState();
+      renderQuestion();
+      renderNavigator();
+    }
+  });
+
+  el("nextBtn").addEventListener("click", () => {
+    const list = getActiveQuestions();
+    if (state.currentIndex < list.length - 1) {
+      state.currentIndex++;
+      saveState();
+      renderQuestion();
+      renderNavigator();
+    }
+  });
+
+  el("flagBtn").addEventListener("click", () => {
+    const q = getActiveQuestions()[state.currentIndex];
+    if (!q) return;
+    if (state.flags[q.id]) delete state.flags[q.id];
+    else state.flags[q.id] = true;
+    saveState();
+    renderQuestion();
+    renderNavigator();
+  });
+
+  el("finishBtn").addEventListener("click", () => {
+    const list = getActiveQuestions();
+    const emptyCount = list.filter(q => !state.answers[q.id]).length;
+    el("modalMsg").textContent = emptyCount > 0
+      ? `Henüz cevaplanmamış ${emptyCount} sorunuz var. Yine de sınavı bitirmek istiyor musunuz?`
+      : "Tüm soruları cevapladınız. Sınavı bitirip analiz ekranına geçmek istiyor musunuz?";
+    el("confirmModal").classList.add("open");
+  });
+
+  el("cancelFinishBtn").addEventListener("click", () => el("confirmModal").classList.remove("open"));
+  el("confirmFinishBtn").addEventListener("click", () => {
+    el("confirmModal").classList.remove("open");
+    state.finished = true;
+    saveState();
+    render();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!state.started || state.finished) return;
+    const key = e.key.toUpperCase();
+    const q = getActiveQuestions()[state.currentIndex];
+    if (!q) return;
+
+    if (["A", "B", "C", "D"].includes(key)) {
+      selectOption(q.id, key);
+    } else if (e.key === "ArrowLeft") {
+      el("prevBtn").click();
+    } else if (e.key === "ArrowRight") {
+      el("nextBtn").click();
+    }
+  });
+
+  // =========================================================================
+  // 7) SONUÇ HESAPLAMA VE ANALİZ
+  // =========================================================================
+  function evaluateExam() {
+    const list = getActiveQuestions();
+    const pointsPerQ = CONFIG.toplamPuan / list.length;
+    let correct = 0, wrong = 0, blank = 0;
+    const topicStats = {};
+    const diffStats = { kolay: { c: 0, t: 0 }, orta: { c: 0, t: 0 }, zor: { c: 0, t: 0 } };
+    const bloomStats = {};
+    const wrongList = [];
+    const correctList = [];
+
+    list.forEach((q, idx) => {
+      const userAns = state.answers[q.id] || null;
+      const isPlaceholder = q.answer === "<conceptual_placeholder>";
+      const isCorrect = !isPlaceholder && userAns === q.answer;
+
+      if (!topicStats[q.topic]) topicStats[q.topic] = { c: 0, t: 0 };
+      topicStats[q.topic].t++;
+
+      if (diffStats[q.difficulty]) diffStats[q.difficulty].t++;
+
+      if (!bloomStats[q.bloom]) bloomStats[q.bloom] = { c: 0, t: 0 };
+      bloomStats[q.bloom].t++;
+
+      if (!userAns) {
+        blank++;
+        wrongList.push({ q, idx, userAns: "Boş" });
+      } else if (isCorrect) {
+        correct++;
+        topicStats[q.topic].c++;
+        if (diffStats[q.difficulty]) diffStats[q.difficulty].c++;
+        bloomStats[q.bloom].c++;
+        correctList.push({ q, idx });
+      } else {
+        wrong++;
+        wrongList.push({ q, idx, userAns });
+      }
+    });
+
+    const score = Math.round(correct * pointsPerQ * 100) / 100;
+    return { list, score, correct, wrong, blank, topicStats, diffStats, bloomStats, wrongList, correctList };
+  }
+
+  function renderResults() {
+    const res = evaluateExam();
+
+    el("summaryStats").innerHTML = `
+      <div class="stat-box"><div class="val">${res.score} / ${CONFIG.toplamPuan}</div><div class="lbl">Toplam Puan</div></div>
+      <div class="stat-box"><div class="val" style="color:var(--success)">${res.correct}</div><div class="lbl">Doğru</div></div>
+      <div class="stat-box"><div class="val" style="color:var(--danger)">${res.wrong}</div><div class="lbl">Yanlış</div></div>
+      <div class="stat-box"><div class="val" style="color:var(--warning)">${res.blank}</div><div class="lbl">Boş</div></div>
+    `;
+
+    el("topicTableBody").innerHTML = Object.entries(res.topicStats).map(([topic, s]) => {
+      const pct = s.t ? Math.round((s.c / s.t) * 100) : 0;
+      return `<tr><td>${topic}</td><td>${s.c} / ${s.t}</td><td><strong>%${pct}</strong></td></tr>`;
+    }).join("");
+
+    el("diffChart").innerHTML = Object.entries(res.diffStats).map(([diff, s]) => {
+      const pct = s.t ? Math.round((s.c / s.t) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-label">${diff}</div>
+          <div class="bar-track"><div class="bar-val" style="width:${pct}%"></div></div>
+          <div style="width:70px; text-align:right;">%${pct} (${s.c}/${s.t})</div>
+        </div>
+      `;
+    }).join("");
+
+    const weakestTopics = Object.entries(res.topicStats)
+      .map(([t, s]) => ({ t, pct: s.t ? s.c / s.t : 0 }))
+      .sort((a, b) => a.pct - b.pct)
+      .slice(0, 3)
+      .map(x => x.t);
+
+    const pctZor = res.diffStats.zor.t ? Math.round((res.diffStats.zor.c / res.diffStats.zor.t) * 100) : 0;
+    const pctOrta = res.diffStats.orta.t ? Math.round((res.diffStats.orta.c / res.diffStats.orta.t) * 100) : 0;
+    const pctKolay = res.diffStats.kolay.t ? Math.round((res.diffStats.kolay.c / res.diffStats.kolay.t) * 100) : 0;
+
+    const weakBloom = Object.entries(res.bloomStats)
+      .filter(([, s]) => s.t > 0 && (s.c / s.t) < 0.6)
+      .map(([b]) => b);
+
+    el("errorAnalysisBox").innerHTML = `
+      <p>• <strong>Öncelikli Konular:</strong> En çok hata/boş görülen 3 konu: <strong>${weakestTopics.join(", ")}</strong>.</p>
+      <p>• <strong>Zorluk Dağılımı:</strong> Zor sorularda başarı oranın <strong>%${pctZor}</strong> — orta seviyede <strong>%${pctOrta}</strong> — kolayda <strong>%${pctKolay}</strong>.</p>
+      <p>• <strong>Bloom Düzeyi Analizi:</strong> ${weakBloom.length ? `${weakBloom.join(", ")} düzeyindeki sorularda senaryo ve kavramsal tekrar önerilir.` : "Tüm Bloom seviyelerinde dengeli performans."}</p>
+    `;
+
+    el("wrongReviewList").innerHTML = res.wrongList.length === 0
+      ? `<p style="color:var(--success); margin-top:10px;">Tüm soruları doğru cevapladınız.</p>`
+      : res.wrongList.map(({ q, idx, userAns }) => `
+        <div class="review-card">
+          <div><strong>Soru ${idx + 1} (${q.topic} • ${q.difficulty}):</strong> ${q.question}</div>
+          <div class="ans-row">
+            <span class="ans-wrong">Senin Cevabın: ${userAns}</span>
+            <span class="ans-correct">Doğru Cevap: ${q.answer}</span>
+          </div>
+          <p style="font-size:0.88rem;"><strong>Neden yanlış?:</strong> ${q.wrongWhy}</p>
+          <p style="font-size:0.88rem; margin-top:4px;"><strong>Doğru cevap neden doğru?:</strong> ${q.explanation}</p>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:6px;"><strong>Çalışman gereken kaynak/konu:</strong> ${q.sourceRef}</p>
+        </div>
+      `).join("");
+
+    el("correctList").innerHTML = res.correctList.length === 0
+      ? `<span style="color:var(--text-muted); font-size:0.88rem;">Doğru cevaplanan soru bulunmuyor.</span>`
+      : res.correctList.map(({ idx }) => `<span class="chip-ok">✓ Soru ${idx + 1}</span>`).join("");
+
+    el("retryWrongBtn").disabled = res.wrongList.length === 0;
+  }
+
+  // =========================================================================
+  // 8) TEKRAR SINAV & DIŞA AKTARIM
+  // =========================================================================
+  el("retryWrongBtn").addEventListener("click", () => {
+    const res = evaluateExam();
+    if (!res.wrongList.length) return;
+    state.activeIds = res.wrongList.map(item => item.q.id);
+    state.answers = {};
+    state.flags = {};
+    state.currentIndex = 0;
+    state.started = true;
+    state.finished = false;
+    saveState();
+    render();
+  });
+
+  el("restartBtn").addEventListener("click", () => {
+    state.activeIds = questions.map(q => q.id);
+    state.answers = {};
+    state.flags = {};
+    state.currentIndex = 0;
+    state.started = false;
+    state.finished = false;
+    saveState();
+    render();
+  });
+
+  el("downloadJsonBtn").addEventListener("click", () => {
+    const res = evaluateExam();
+    const payload = {
+      dersAdi: CONFIG.dersAdi,
+      ogrenciAdi: CONFIG.ogrenciAdi,
+      tarih: new Date().toISOString(),
+      puan: res.score,
+      dogru: res.correct,
+      yanlis: res.wrong,
+      bos: res.blank,
+      konuBazli: res.topicStats
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sinav-sonucu.json";
+    a.click();
+  });
+
+  el("copyResultBtn").addEventListener("click", () => {
+    const res = evaluateExam();
+    const text = `${CONFIG.dersAdi} | Puan: ${res.score}/${CONFIG.toplamPuan} | Doğru: ${res.correct}, Yanlış: ${res.wrong}, Boş: ${res.blank}`;
+    navigator.clipboard.writeText(text).then(() => {
+      el("copyResultBtn").textContent = "✓ Kopyalandı";
+      setTimeout(() => { el("copyResultBtn").textContent = "📋 Sonuçları Kopyala"; }, 1800);
+    });
+  });
+
+  loadState();
+  render();
+</script>
+</body>
+</html>
